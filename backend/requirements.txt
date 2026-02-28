@@ -1,0 +1,20 @@
+# PriceTracker – Python Dependencies
+
+# Web framework
+flask==3.0.0
+flask-cors==4.0.0
+
+# HTTP requests (for Amazon scraping)
+requests==2.31.0
+
+# HTML parsing
+beautifulsoup4==4.12.3
+
+# Headless browser for JS-rendered sites (Flipkart, Myntra, AJIO)
+playwright>=1.40.0
+
+# Background scheduler
+APScheduler==3.10.4
+
+# Read .env file
+python-dotenv==1.0.0

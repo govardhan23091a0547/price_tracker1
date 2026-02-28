@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PriceTracker – India's Smart Price Alert Service</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       TOP NAVIGATION BAR (Amazon/Flipkart style)
+  ═══════════════════════════════════════════ -->
+  <header class="topnav">
+    <div class="nav-left">
+      <div class="logo" onclick="navigate('home')">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">PriceTracker</span>
+        <span class="logo-tag">.in</span>
+      </div>
+      <!-- Location pill (Amazon style) -->
+      <div class="location-pill">
+        <span class="loc-icon">📍</span>
+        <div>
+          <span class="loc-top">Deliver to</span>
+          <span class="loc-city">India</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-center">
+      <div class="search-wrap">
+        <select class="search-cat">
+          <option>All</option>
+          <option>Electronics</option>
+          <option>Fashion</option>
+          <option>Home</option>
+          <option>Sports</option>
+          <option>Beauty</option>
+          <option>Books</option>
+          <option>Toys</option>
+        </select>
+        <input type="text" class="search-input" placeholder="Search product or paste URL to track…" id="globalSearch"/>
+        <button class="search-btn" onclick="doSearch()">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="nav-right">
+      <div class="nav-link" id="nav-profile-btn" onclick="navigate('profile')">
+        <span class="nav-link-top">Hello, Sign in</span>
+        <span class="nav-link-bot">Account & Alerts</span>
+      </div>
+      <div class="nav-link" onclick="showCart()">
+        <span class="nav-link-top">Tracked</span>
+        <span class="nav-link-bot">Products <span class="badge" id="track-count">0</span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECONDARY NAV (Flipkart categories bar) -->
+  <nav class="subnav">
+    <div class="subnav-inner">
+      <div class="snav-item active" onclick="navigate('home'); filterCat(this,'all')">🔥 Today's Deals</div>
+      <div class="snav-item" onclick="navigate('home'); filterCat(this,'electronics')">📱 Electronics</div>
+      <div class="snav-item" onclick="navigate('home'); filterCat(this,'fashion')">👗 Fashion</div>
+      <div class="snav-item" onclick="navigate('home'); filterCat(this,'home')">🏠 Home & Kitchen</div>
+      <div class="snav-item" onclick="navigate('home'); filterCat(this,'sports')">🏋️ Sports</div>
+      <div class="snav-item" onclick="navigate('home'); filterCat(this,'beauty')">💄 Beauty</div>
+      <div class="snav-item" onclick="navigate('home'); filterCat(this,'books')">📚 Books</div>
+      <div class="snav-item" onclick="navigate('home'); filterCat(this,'toys')">🧸 Toys</div>
+      <div class="snav-item" onclick="navigate('stores')">🏪 Stores</div>
+      <div class="snav-item" onclick="navigate('profile')">👤 Profile</div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       PAGES WRAPPER
+  ═══════════════════════════════════════════ -->
+  <main class="main-wrap">
+
+    <!-- ───────────── HOME PAGE ───────────── -->
+    <div id="page-home" class="page active">
+
+      <!-- HERO BANNER -->
+      <section class="hero-banner">
+        <div class="hero-content">
+          <div class="hero-eyebrow">🇮🇳 India's #1 Price Tracker</div>
+          <h1 class="hero-h1">Track Prices.<br/><span>Get Alerts. Save More.</span></h1>
+          <p class="hero-sub">Monitor prices across Amazon, Flipkart, Myntra & AJIO. Get email alerts the moment prices drop.</p>
+          <div class="hero-btns">
+            <button class="btn btn-hero-primary" onclick="navigate('profile')">Start Tracking Free →</button>
+            <button class="btn btn-hero-outline" onclick="navigate('stores')">Browse Stores</button>
+          </div>
+          <div class="hero-stats">
+            <div class="hstat"><strong>2M+</strong><span>Products Tracked</span></div>
+            <div class="hstat-div"></div>
+            <div class="hstat"><strong>₹48Cr+</strong><span>Savings Found</span></div>
+            <div class="hstat-div"></div>
+            <div class="hstat"><strong>5L+</strong><span>Happy Users</span></div>
+          </div>
+        </div>
+        <div class="hero-graphic">
+          <div class="hero-phone">
+            <div class="phone-screen">
+              <div class="phone-alert">
+                <div class="alert-icon">🔔</div>
+                <div class="alert-body">
+                  <div class="alert-title">Price Drop Alert!</div>
+                  <div class="alert-detail">iPhone 15 dropped ₹4,000 on Amazon</div>
+                </div>
+              </div>
+              <div class="phone-chart">
+                <svg viewBox="0 0 200 80" class="mini-chart">
+                  <polyline points="0,60 30,50 60,55 90,30 120,35 150,15 180,20 200,10" fill="none" stroke="#2874f0" stroke-width="2.5"/>
+                  <circle cx="180" cy="20" r="4" fill="#fb641b"/>
+                </svg>
+              </div>
+              <div class="phone-price-row">
+                <span class="pp-old">₹79,999</span>
+                <span class="pp-new">₹75,999</span>
+                <span class="pp-drop">↓5%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STORE STRIP (issue 5: clickable links to actual stores) -->
+      <section class="store-strip">
+        <div class="ss-label">Tracking prices on:</div>
+        <div class="ss-logos">
+          <a class="ss-logo amazon" href="https://www.amazon.in" target="_blank" rel="noopener" title="Shop on Amazon India">amazon</a>
+          <a class="ss-logo flipkart" href="https://www.flipkart.com" target="_blank" rel="noopener" title="Shop on Flipkart">Flipkart</a>
+          <a class="ss-logo myntra" href="https://www.myntra.com" target="_blank" rel="noopener" title="Shop on Myntra">myntra</a>
+          <a class="ss-logo ajio" href="https://www.ajio.com" target="_blank" rel="noopener" title="Shop on AJIO">AJIO</a>
+        </div>
+        <div class="ss-hint">Click any store to visit</div>
+      </section>
+
+      <!-- CATEGORY TABS -->
+      <section class="cat-section">
+        <div class="cat-tabs" id="cat-tabs">
+          <div class="cat-tab active" onclick="filterCat(this,'all')">🔥 All Deals</div>
+          <div class="cat-tab" onclick="filterCat(this,'electronics')">📱 Electronics</div>
+          <div class="cat-tab" onclick="filterCat(this,'fashion')">👗 Fashion</div>
+          <div class="cat-tab" onclick="filterCat(this,'home')">🏠 Kitchen & Home</div>
+          <div class="cat-tab" onclick="filterCat(this,'sports')">🏋️ Sports</div>
+          <div class="cat-tab" onclick="filterCat(this,'beauty')">💄 Beauty</div>
+          <div class="cat-tab" onclick="filterCat(this,'books')">📚 Books</div>
+          <div class="cat-tab" onclick="filterCat(this,'toys')">🧸 Toys</div>
+        </div>
+      </section>
+
+      <!-- PRODUCTS SECTION -->
+      <section class="products-section">
+        <div class="section-hdr">
+          <h2 class="section-title" id="section-heading">🔥 Top Price Drops Today</h2>
+          <span class="scroll-hint-txt">← scroll →</span>
+        </div>
+        <div class="products-row" id="products-row"></div>
+      </section>
+
+      <!-- FLASH DEALS -->
+      <section class="products-section" style="margin-top:32px;">
+        <div class="section-hdr orange-hdr">
+          <h2 class="section-title">⚡ Flash Deals – Ends Soon</h2>
+          <div class="countdown" id="countdown">03:42:17</div>
+        </div>
+        <div class="products-row" id="flash-row"></div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="how-section">
+        <h2 class="section-title centered">How PriceTracker Works</h2>
+        <div class="how-grid">
+          <div class="how-step">
+            <div class="how-num">01</div>
+            <div class="how-icon">🔗</div>
+            <h4>Paste Product URL</h4>
+            <p>Copy the link from Amazon, Flipkart, Myntra or AJIO and paste it in PriceTracker.</p>
+          </div>
+          <div class="how-arrow">→</div>
+          <div class="how-step">
+            <div class="how-num">02</div>
+            <div class="how-icon">🤖</div>
+            <h4>We Monitor 24/7</h4>
+            <p>Our scraper checks the price every 6 hours automatically, day and night.</p>
+          </div>
+          <div class="how-arrow">→</div>
+          <div class="how-step">
+            <div class="how-num">03</div>
+            <div class="how-icon">📧</div>
+            <h4>Get Email Alert</h4>
+            <p>The moment the price drops, we send you an instant email with the new price and a buy link.</p>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /home -->
+
+    <!-- ───────────── STORES PAGE ───────────── -->
+    <div id="page-stores" class="page">
+      <div class="page-header">
+        <h1>🏪 Supported Stores</h1>
+        <p>PriceTracker works seamlessly with India's biggest e-commerce platforms</p>
+      </div>
+
+      <div class="stores-grid">
+
+        <div class="store-card amazon-card">
+          <div class="store-top">
+            <div class="store-badge amazon-badge">amazon</div>
+            <div class="store-status online">● Live</div>
+          </div>
+          <h3>Amazon India</h3>
+          <p>The world's largest marketplace. Track Alexa, Echo, Fire TV, and millions of products with deep price history.</p>
+          <div class="store-features">
+            <span class="feat-tag">✓ Price History</span>
+            <span class="feat-tag">✓ Deal Alerts</span>
+            <span class="feat-tag">✓ Hourly Check</span>
+          </div>
+          <div class="store-stats-row">
+            <div class="sstat"><div class="sstat-v">500M+</div><div class="sstat-l">Products</div></div>
+            <div class="sstat"><div class="sstat-v">6 hrs</div><div class="sstat-l">Check Interval</div></div>
+            <div class="sstat"><div class="sstat-v">Instant</div><div class="sstat-l">Alert Speed</div></div>
+          </div>
+          <button class="btn btn-store-amazon" onclick="navigate('profile')">Track on Amazon</button>
+        </div>
+
+        <div class="store-card flipkart-card">
+          <div class="store-top">
+            <div class="store-badge flipkart-badge">Flipkart</div>
+            <div class="store-status online">● Live</div>
+          </div>
+          <h3>Flipkart</h3>
+          <p>India's home-grown champion. Never miss Big Billion Days, Republic Day or Independence Day sales again.</p>
+          <div class="store-features">
+            <span class="feat-tag">✓ BBD Alerts</span>
+            <span class="feat-tag">✓ Price History</span>
+            <span class="feat-tag">✓ SuperCoins</span>
+          </div>
+          <div class="store-stats-row">
+            <div class="sstat"><div class="sstat-v">300M+</div><div class="sstat-l">Products</div></div>
+            <div class="sstat"><div class="sstat-v">6 hrs</div><div class="sstat-l">Check Interval</div></div>
+            <div class="sstat"><div class="sstat-v">Instant</div><div class="sstat-l">Alert Speed</div></div>
+          </div>
+          <button class="btn btn-store-flipkart" onclick="navigate('profile')">Track on Flipkart</button>
+        </div>
+
+        <div class="store-card myntra-card">
+          <div class="store-top">
+            <div class="store-badge myntra-badge">myntra</div>
+            <div class="store-status online">● Live</div>
+          </div>
+          <h3>Myntra</h3>
+          <p>India's fashion destination. Track EORS, End of Reason Sale, and designer brand price drops.</p>
+          <div class="store-features">
+            <span class="feat-tag">✓ Fashion Alerts</span>
+            <span class="feat-tag">✓ Size Tracking</span>
+            <span class="feat-tag">✓ EORS Ready</span>
+          </div>
+          <div class="store-stats-row">
+            <div class="sstat"><div class="sstat-v">2M+</div><div class="sstat-l">Styles</div></div>
+            <div class="sstat"><div class="sstat-v">6 hrs</div><div class="sstat-l">Check Interval</div></div>
+            <div class="sstat"><div class="sstat-v">Daily</div><div class="sstat-l">Alert Speed</div></div>
+          </div>
+          <button class="btn btn-store-myntra" onclick="navigate('profile')">Track on Myntra</button>
+        </div>
+
+        <div class="store-card ajio-card">
+          <div class="store-top">
+            <div class="store-badge ajio-badge">AJIO</div>
+            <div class="store-status online">● Live</div>
+          </div>
+          <h3>AJIO</h3>
+          <p>Reliance's curated fashion platform. Premium international brands, exclusive drops, and AJIO LUXE deals.</p>
+          <div class="store-features">
+            <span class="feat-tag">✓ LUXE Tracking</span>
+            <span class="feat-tag">✓ Sale Alerts</span>
+            <span class="feat-tag">✓ Brand Drops</span>
+          </div>
+          <div class="store-stats-row">
+            <div class="sstat"><div class="sstat-v">1.5M+</div><div class="sstat-l">Items</div></div>
+            <div class="sstat"><div class="sstat-v">6 hrs</div><div class="sstat-l">Check Interval</div></div>
+            <div class="sstat"><div class="sstat-v">Daily</div><div class="sstat-l">Alert Speed</div></div>
+          </div>
+          <button class="btn btn-store-ajio" onclick="navigate('profile')">Track on AJIO</button>
+        </div>
+
+        <div class="store-card coming-soon-card">
+          <div class="store-top">
+            <div class="store-badge coming-badge">COMING SOON</div>
+          </div>
+          <h3>More Stores</h3>
+          <p>Snapdeal · Meesho · Nykaa · Tata Cliq · Croma · Reliance Digital — voting open!</p>
+          <button class="btn btn-outline-blue" style="margin-top:auto;">Vote for Next Store</button>
+        </div>
+
+      </div>
+    </div><!-- /stores -->
+
+    <!-- ───────────── PROFILE PAGE ───────────── -->
+    <div id="page-profile" class="page">
+
+      <!-- LOGGED OUT STATE -->
+      <div id="profile-out">
+        <div class="page-header">
+          <h1>👤 My Account</h1>
+          <p>Sign in to track unlimited products, or use our free trial — no account needed!</p>
+        </div>
+
+        <div class="profile-grid">
+
+          <!-- LOGIN CARD (OTP Flow) -->
+          <div class="profile-card">
+            <div class="pcard-header blue-header">
+              <h3>🔐 Sign In with Email</h3>
+              <p>No password needed — we'll send a 6-digit code to your inbox</p>
+            </div>
+            <div class="pcard-body">
+
+              <!-- STEP 1: Enter Email -->
+              <div id="login-step-1">
+                <div class="info-box" style="background:#e3f2fd;border:1px solid #90caf9;color:#1565c0;margin-bottom:20px;">
+                  📧 <strong>How it works:</strong> Enter your email → We send a 6-digit OTP → Enter the code → You're in! No password ever needed.
+                </div>
+                <div class="form-group">
+                  <label class="flabel">Your Email Address</label>
+                  <input class="finput" type="email" placeholder="you@gmail.com" id="login-email"
+                         onkeydown="if(event.key==='Enter') sendOTP()"/>
+                </div>
+                <button class="btn btn-full-blue" id="send-otp-btn" onclick="sendOTP()">
+                  📨 Send OTP to My Email
+                </button>
+                <p class="center-text" style="margin-top:16px;">
+                  First time here? Just enter your email — we'll create your account automatically! 🎉
+                </p>
+              </div>
+
+              <!-- STEP 2: Enter OTP (hidden initially) -->
+              <div id="login-step-2" style="display:none;">
+                <div class="otp-sent-banner">
+                  <div class="osb-icon">📬</div>
+                  <div>
+                    <div class="osb-title">OTP Sent!</div>
+                    <div class="osb-sub">Check your inbox at <strong id="otp-sent-email"></strong></div>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-top:20px;">
+                  <label class="flabel">Enter 6-Digit OTP</label>
+                  <div class="otp-inputs" id="otp-inputs">
+                    <input class="otp-box" type="text" maxlength="1" inputmode="numeric" oninput="otpInput(this)" onkeydown="otpKeydown(this,event)"/>
+                    <input class="otp-box" type="text" maxlength="1" inputmode="numeric" oninput="otpInput(this)" onkeydown="otpKeydown(this,event)"/>
+                    <input class="otp-box" type="text" maxlength="1" inputmode="numeric" oninput="otpInput(this)" onkeydown="otpKeydown(this,event)"/>
+                    <input class="otp-box" type="text" maxlength="1" inputmode="numeric" oninput="otpInput(this)" onkeydown="otpKeydown(this,event)"/>
+                    <input class="otp-box" type="text" maxlength="1" inputmode="numeric" oninput="otpInput(this)" onkeydown="otpKeydown(this,event)"/>
+                    <input class="otp-box" type="text" maxlength="1" inputmode="numeric" oninput="otpInput(this)" onkeydown="otpKeydown(this,event)"/>
+                  </div>
+                </div>
+
+                <div class="otp-timer">
+                  ⏰ Code expires in <span id="otp-countdown">10:00</span>
+                </div>
+
+                <button class="btn btn-full-blue" onclick="verifyOTP()" id="verify-otp-btn">
+                  ✅ Verify & Sign In
+                </button>
+
+                <div style="text-align:center;margin-top:14px;display:flex;gap:16px;justify-content:center;">
+                  <span class="link-text" onclick="resendOTP()">🔄 Resend OTP</span>
+                  <span style="color:#ccc;">|</span>
+                  <span class="link-text" onclick="backToEmail()">← Change Email</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- FREE TRIAL CARD -->
+          <div class="profile-card">
+            <div class="pcard-header orange-header">
+              <h3>🚀 Free Trial – No Login Needed</h3>
+              <p>Track 3 products free. Get price drop alerts on Gmail.</p>
+            </div>
+            <div class="pcard-body">
+
+              <div class="trial-meter">
+                <div class="trial-meter-label">
+                  <span>Trial Uses</span>
+                  <span id="trial-remaining">2 of 3 remaining</span>
+                </div>
+                <div class="trial-bar">
+                  <div class="trial-fill" id="trial-fill" style="width:33%"></div>
+                </div>
+                <div class="trial-dots">
+                  <div class="tdot used" title="Used">✓</div>
+                  <div class="tdot avail" title="Available">2</div>
+                  <div class="tdot avail" title="Available">3</div>
+                  <div class="tdot locked" title="Login for unlimited">🔒</div>
+                </div>
+              </div>
+
+              <div class="info-box orange-box">
+                💡 <strong>How it works:</strong> Paste a product link, enter your Gmail, and we'll email you when the price drops. Each link = 1 trial use.
+              </div>
+
+              <div class="form-group">
+                <label class="flabel">Product URL (Amazon / Flipkart / Myntra / AJIO)</label>
+                <input class="finput" type="url" id="trial-url" placeholder="https://www.amazon.in/dp/…"/>
+              </div>
+              <div class="form-group">
+                <label class="flabel">Your Gmail for Alerts</label>
+                <input class="finput" type="email" id="trial-email" placeholder="yourname@gmail.com"/>
+              </div>
+              <button class="btn btn-full-orange" onclick="submitTrial()">⚡ Start Free Tracking</button>
+            </div>
+          </div>
+
+        </div>
+      </div><!-- /profile-out -->
+
+      <!-- LOGGED IN STATE -->
+      <div id="profile-in" style="display:none;">
+        <div class="user-hero">
+          <div class="user-avatar">AK</div>
+          <div class="user-info">
+            <div class="user-name">Alex Kumar</div>
+            <div class="user-email">alex@gmail.com</div>
+            <div class="user-plan"><span class="plan-badge">✓ Free Plan</span> · <span id="tracker-count-label">0</span> active trackers</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-left:auto;flex-shrink:0;">
+            <button class="btn btn-outline-red" onclick="doLogout()">Sign Out</button>
+            <button class="btn btn-test-email" onclick="sendTestEmail()" title="Send a test price drop email to verify alerts work">📧 Test Alert Email</button>
+          </div>
+        </div>
+
+        <div class="profile-grid">
+          <!-- TRACK NEW PRODUCT -->
+          <div class="profile-card">
+            <div class="pcard-header blue-header">
+              <h3>➕ Track a New Product</h3>
+              <p>Single URL or bulk upload — your choice</p>
+            </div>
+            <div class="pcard-body">
+              <div class="tab-toggle">
+                <button class="ttab active" onclick="switchTrackTab(this,'single')">🔗 Single URL</button>
+                <button class="ttab" onclick="switchTrackTab(this,'multi')">📂 Upload File</button>
+              </div>
+
+              <!-- Single -->
+              <div id="tt-single">
+                <div class="form-group">
+                  <label class="flabel">Product URL</label>
+                  <input class="finput" type="url" id="single-url" placeholder="https://www.flipkart.com/…"/>
+                </div>
+                <div class="form-group">
+                  <label class="flabel">Alert me when price drops below (optional)</label>
+                  <div class="input-prefix">
+                    <span class="prefix">₹</span>
+                    <input class="finput with-prefix" type="number" placeholder="Leave blank for any drop"/>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="flabel">Check Frequency</label>
+                  <select class="finput">
+                    <option>Every 6 hours (default)</option>
+                    <option>Every 12 hours</option>
+                    <option>Once daily</option>
+                  </select>
+                </div>
+                <button class="btn btn-full-blue" onclick="addSingleTrack()">⚡ Track This Product</button>
+              </div>
+
+              <!-- Multi -->
+              <div id="tt-multi" style="display:none;">
+                <div class="upload-zone" onclick="document.getElementById('file-upload').click()" id="drop-zone">
+                  <input type="file" id="file-upload" accept=".txt,.csv" style="display:none;" onchange="handleFile(this)"/>
+                  <div class="upload-icon-big">📄</div>
+                  <p class="upload-main">Click to upload or drag & drop</p>
+                  <p class="upload-sub">Accepted formats: .txt · .csv</p>
+                </div>
+                <div class="format-instructions">
+                  <div class="fi-title">📋 File Format Instructions</div>
+                  <ul class="fi-list">
+                    <li>Each line must have <strong>exactly one URL</strong></li>
+                    <li>No blank lines between URLs</li>
+                    <li>No headers, titles, or extra text</li>
+                    <li>Maximum <strong>100 URLs</strong> per file</li>
+                  </ul>
+                  <div class="fi-example">
+                    <div class="fi-ex-title">✅ Correct Format:</div>
+                    <code>https://www.amazon.in/dp/B09XYZ123</code>
+                    <code>https://www.flipkart.com/product/p/abc</code>
+                    <code>https://www.myntra.com/shoes/12345</code>
+                  </div>
+                </div>
+                <div id="file-result" style="display:none;">
+                  <div class="file-success-box">
+                    <div class="fs-name" id="fs-name"></div>
+                    <div class="fs-count" id="fs-count"></div>
+                  </div>
+                  <button class="btn btn-full-blue" onclick="addBulkTrack()">⚡ Track All Products</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TRACKED PRODUCTS LIST -->
+          <div class="profile-card">
+            <div class="pcard-header green-header">
+              <h3>📊 Your Tracked Products</h3>
+              <p>Live monitoring · Email alerts enabled</p>
+            </div>
+            <div class="pcard-body no-pad">
+              <div class="tracked-list" id="tracked-list">
+                <!-- Injected by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /profile-in -->
+
+    </div><!-- /profile -->
+
+    <!-- ───────────── PRODUCT DETAIL PAGE ───────────── -->
+    <div id="page-product" class="page">
+      <div class="product-detail-wrap">
+        <button class="back-btn" onclick="navigate('home')">← Back to Deals</button>
+        <div class="pd-grid">
+          <!-- Left: product info -->
+          <div class="pd-left">
+            <div class="pd-img-box" id="pd-img">📱</div>
+            <div class="pd-store-badge" id="pd-store-badge">Amazon</div>
+          </div>
+          <!-- Right: price info + history -->
+          <div class="pd-right">
+            <div class="pd-name" id="pd-name">Product Name</div>
+            <div class="pd-rating" id="pd-rating">★ 4.5 · 12.4k reviews</div>
+            <div class="pd-price-box">
+              <div class="pd-price-now" id="pd-price-now">₹24,990</div>
+              <div class="pd-price-row">
+                <span class="pd-price-old" id="pd-price-old">₹34,990</span>
+                <span class="pd-price-drop" id="pd-price-drop">Save ₹10,000 (29% off)</span>
+              </div>
+            </div>
+
+            <!-- Price history chart -->
+            <div class="pd-history-box">
+              <div class="pd-history-title">📈 Price History (Last 30 days)</div>
+              <div class="pd-chart-wrap">
+                <canvas id="pd-chart" height="140"></canvas>
+              </div>
+              <div class="pd-history-stats">
+                <div class="phs"><div class="phs-val" id="ph-low">-</div><div class="phs-lbl">Lowest</div></div>
+                <div class="phs"><div class="phs-val" id="ph-high">-</div><div class="phs-lbl">Highest</div></div>
+                <div class="phs"><div class="phs-val" id="ph-avg">-</div><div class="phs-lbl">Average</div></div>
+              </div>
+            </div>
+
+            <div class="pd-actions">
+              <button class="btn btn-full-blue" id="pd-track-btn" onclick="trackFromDetail()">🔔 Track This Product</button>
+              <button class="btn pd-buy-btn" id="pd-buy-btn">🛒 Buy Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand" style="max-width:100%;text-align:center;">
+        <div class="logo" style="justify-content:center;margin-bottom:10px;">
+          <span class="logo-icon">⚡</span><span class="logo-text">PriceTracker</span><span class="logo-tag">.in</span>
+        </div>
+        <p style="max-width:500px;margin:0 auto;">India's smartest price tracking service. Monitor Amazon, Flipkart, Myntra &amp; AJIO prices automatically. Never overpay again.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2024 PriceTracker.in · Built for Indian Shoppers · Not affiliated with any store</div>
+  </footer>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast">
+    <div class="toast-icon" id="toast-icon">✅</div>
+    <div class="toast-text">
+      <div class="toast-title" id="toast-title"></div>
+      <div class="toast-sub" id="toast-sub"></div>
+    </div>
+    <div class="toast-close" onclick="closeToast()">✕</div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</body>
+</html>
